@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.venv/
+data/
+artifacts/
+triton_models/
+*.zip
+*.csv.gz
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+*.egg-info/
