@@ -26,9 +26,10 @@ def prepare(campaign, policy):
         with z.open(f"open_bandit_dataset/{policy}/{campaign}/{campaign}.csv") as f:
             for b in pc.open_csv(f, read_options=pc.ReadOptions(block_size=1 << 25), convert_options=opts):
                 d = b.to_pandas()
+                ts = pd.to_datetime(d.timestamp, format="ISO8601", utc=True).dt.tz_localize(None)
                 parts.append(pd.DataFrame({
-                    "hour": ((pd.to_datetime(d.timestamp.str.slice(0, 13)) - pd.Timestamp("2019-11-24"))
-                             // pd.Timedelta("1h")).astype("int16"),
+                    "sec": (ts - pd.Timestamp("2019-11-24")) / pd.Timedelta("1s"),
+                    "hour": ((ts - pd.Timestamp("2019-11-24")) // pd.Timedelta("1h")).astype("int16"),
                     "item": d.item_id.astype("int16"), "pos": d.position.astype("int8"),
                     "click": d.click.astype("int8"), "p": d.propensity_score.astype("float64"),
                     # stable coding: first 8 hex digits of the published hash
@@ -56,3 +57,26 @@ def encode_users(*dfs):
         for d in dfs:
             d[f"u{k}"] = np.searchsorted(cats, d[f"u{k}"]).astype("int16")
     return dfs
+
+
+def policy_at(log, sec, pos, K, lag=0.0):
+    """Action probabilities (rows x K) of the adaptive policy at each requested time and position,
+    read from the last propensity logged strictly before `sec - lag` for each item, then normalised
+    over items. A negative lag reads the first value logged after `sec - lag` (diagnostic only).
+    The policy learns from clicks, so only past values are independent of the click being weighted."""
+    out = np.zeros((len(sec), K))
+    s, it, ps, p = (log[c].to_numpy() for c in ("sec", "item", "pos", "p"))
+    for q in (1, 2, 3):
+        rows = np.flatnonzero(pos == q)
+        for a in range(K):
+            m = (it == a) & (ps == q)
+            t, v = s[m], p[m]
+            if not len(t):
+                continue
+            o = np.argsort(t, kind="stable")
+            t, v = t[o], v[o]
+            ix = np.searchsorted(t, sec[rows] - lag, side="left") - (1 if lag >= 0 else 0)
+            ok = (ix >= 0) & (ix < len(t))
+            out[rows[ok], a] = v[ix[ok]]
+    tot = out.sum(1, keepdims=True)
+    return np.divide(out, tot, out=np.full_like(out, 1 / K), where=tot > 0)

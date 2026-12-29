@@ -40,4 +40,14 @@ computed. Changes after that point must be listed under "Amendments".
   minus (strict accuracy) exceeds 5 points.
 
 ## Amendments
-None at the time of writing.
+1. Off-policy evaluation, after the first run had shown the reference values (first output kept in
+   `results/ope_first_run.json`):
+   - the logistic outcome model had stopped at scikit-learn's default tolerance, before converging,
+     because click rates are tiny; the tolerance was lowered to 1e-9. This changes the two
+     "logistic" rows;
+   - a row called "wrong propensity" used item frequencies, which turned out to be a good
+     propensity; it was renamed, and a really wrong one (uniform logging assumed) was added;
+   - the policy reconstruction table was added to look for the cause of the failures. It is
+     exploratory and does not change any pass or fail.
+2. PPO, before any held-out test number: "same CPU wall time" is implemented as the same process
+   CPU time on one thread, so that several runs can share the machine.

@@ -1,0 +1,6 @@
+{
+ "torchrl": "0.15.0",
+ "cases": 6,
+ "tolerance": 1e-08,
+ "max_abs_difference_over_adv_returns_loss_gradients": 2.220446049250313e-16
+}

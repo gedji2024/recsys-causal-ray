@@ -9,7 +9,7 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.preprocessing import OneHotEncoder
 
 from rcr.data import save_json
-from rcr.obd import encode_users, item_features, prepare
+from rcr.obd import encode_users, item_features, policy_at, prepare
 from rcr.ope import Z, dr, ipw, msm_bounds, overlap, snipw, summarize
 
 warnings.filterwarnings("ignore")
@@ -47,7 +47,7 @@ def outcome_tables(df, fold, ucell, users, feats, kind):
         else:
             cat = [*U, "pos", "item"]
             enc = OneHotEncoder(handle_unknown="ignore").fit(Xg[cat])
-            m = LogisticRegression(C=1.0, max_iter=500)
+            m = LogisticRegression(C=1.0, max_iter=5000, tol=1e-9)
             m.fit(enc.transform(xx.loc[keep, cat]), y[keep], sample_weight=wt[keep])
             p = m.predict_proba(enc.transform(Xg[cat]))[:, 1]
         out.append(p.reshape(n_u, 3, K))
@@ -72,7 +72,7 @@ def block_boot(psi, ref, h1, h2, n=1000, seed=0):
     return np.quantile(d, [0.025, 0.975]).tolist()
 
 
-def setting(name, log, ref, pi_e, p_b, p_wrong, feats, seed=0):
+def setting(name, log, ref, pi_e, p_b, p_item, feats, seed=0):
     K = len(feats)
     users = log[U].drop_duplicates().sort_values(U).reset_index(drop=True)
     key = {k: i for i, k in enumerate(users.itertuples(index=False, name=None))}
@@ -84,8 +84,9 @@ def setting(name, log, ref, pi_e, p_b, p_wrong, feats, seed=0):
     pe = pi_e[h, pos, a]
     w = pe / p_b
     rows = {"naive (log mean)": r, "IPW": ipw(r, w), "SNIPW": snipw(r, w),
-            f"IPW, weights capped at {CAP:.0f}": ipw(r, np.minimum(w, CAP)),
-            "IPW, wrong propensity (ignores position and time)": ipw(r, pe / p_wrong)}
+            f"IPW, weights capped at {CAP:.0f}": ipw(r, np.minimum(w, CAP))}
+    if p_item is not None:
+        rows["IPW, propensity = item frequency only"] = ipw(r, pe / p_item)
     diag_model = {}
     for kind, label in (("logit", "logistic"), ("lgbm", "LightGBM")):
         mu = outcome_tables(log, fold, g, users, feats, kind)
@@ -94,13 +95,15 @@ def setting(name, log, ref, pi_e, p_b, p_wrong, feats, seed=0):
         rows[f"Direct method, {label}"] = vm
         rows[f"DR, {label}"] = dr(r, w, ml, vm)
         if kind == "lgbm":
-            rows["DR, LightGBM, wrong propensity"] = dr(r, pe / p_wrong, ml, vm)
+            if p_item is not None:
+                rows["DR, LightGBM, wrong propensity (assumes uniform logging)"] = dr(r, pe * K, ml, vm)
         eps = 1e-12
         base = r.mean()
         ll = -(r * np.log(ml + eps) + (1 - r) * np.log(1 - ml + eps)).mean()
         diag_model[label] = {"cross_fitted_logloss": ll, "constant_logloss":
                              float(-(base * np.log(base) + (1 - base) * np.log(1 - base)))}
-    rows["DR, constant outcome, wrong propensity"] = dr(r, pe / p_wrong, r.mean(), r.mean())
+    if p_item is not None:
+        rows["DR, constant outcome, wrong propensity (assumes uniform logging)"] = dr(r, pe * K, r.mean(), r.mean())
     rr = ref.click.to_numpy(float)
     v_ref, se_ref = summarize(rr)
     out = []
@@ -126,6 +129,27 @@ def setting(name, log, ref, pi_e, p_b, p_wrong, feats, seed=0):
             "reference_se": se_ref, "overlap": overlap(w), "outcome_models": diag_model, "estimators": out,
             "sensitivity_gamma_bounds_snipw": sens, "cap_sweep_estimate_se": caps,
             "relative_rmse_by_subsample_size": ns}
+
+
+def policy_reconstruction(rnd, bts, K):
+    """Exploratory, added after the first run: which clock should index an adaptive policy?
+    Values read from the future of a click can depend on that click."""
+    r, v_ref = rnd.click.to_numpy(float), float(bts.click.mean())
+    ix = (rnd.pos.to_numpy() - 1, rnd["item"].to_numpy())
+    st = np.zeros((3, K))
+    np.add.at(st, (bts.pos - 1, bts["item"]), 1)
+    st /= st.sum(1, keepdims=True)
+    out = {}
+
+    def add(k, p):
+        v, se = summarize(p * K * r)
+        out[k] = {"estimate": v, "relative_error": v / v_ref - 1, "relative_se": se / v_ref}
+    add("static average policy", st[ix])
+    for lag in (3600, 600, 0, -600, -3600):
+        P = policy_at(bts, rnd.sec.to_numpy(), rnd.pos.to_numpy(), K, lag)
+        when = "last value before" if lag >= 0 else "first value after"
+        add(f"{when} the click time {'minus' if lag >= 0 else 'plus'} {abs(lag)} s", P[np.arange(len(r)), ix[1]])
+    return out
 
 
 def hidden_confounding(log, K, seed=0):
@@ -161,7 +185,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--campaigns", nargs="+", default=["men", "women"])
     a = ap.parse_args()
-    res = {"settings": [], "hidden_confounding": {}}
+    res = {"settings": [], "policy_reconstruction_exploratory": {}, "hidden_confounding": {}}
     for c in a.campaigns:
         rnd, bts = encode_users(prepare(c, "random"), prepare(c, "bts"))
         feats = item_features(c)
@@ -170,10 +194,11 @@ def main():
         uni = np.full((H, 3, K), 1 / K)
         pb = hourly_policy(bts, K)
         res["settings"].append(setting(f"{c}: Random -> BTS", rnd, bts, pb, rnd.p.to_numpy(),
-                                       np.full(len(rnd), 1 / K), feats))
-        wrong = np.bincount(bts["item"], minlength=K) / len(bts)
+                                       None, feats))
+        freq = np.bincount(bts["item"], minlength=K) / len(bts)
         res["settings"].append(setting(f"{c}: BTS -> Random", bts, rnd, uni, bts.p.to_numpy(),
-                                       wrong[bts["item"]], feats))
+                                       freq[bts["item"]], feats))
+        res["policy_reconstruction_exploratory"][c] = policy_reconstruction(rnd, bts, K)
         res["hidden_confounding"][c] = hidden_confounding(rnd, K)
         save_json("ope.json", res)
         for s in res["settings"][-2:]:
