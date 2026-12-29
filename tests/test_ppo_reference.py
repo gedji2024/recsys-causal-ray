@@ -7,13 +7,21 @@ import torch
 
 from rcr.ppo import gae, ppo_loss
 
-torch.set_default_dtype(torch.float64)
 FIX = Path(__file__).parent / "ppo_reference.json"
+
+
+@pytest.fixture(autouse=True)
+def double_precision():
+    old = torch.get_default_dtype()
+    torch.set_default_dtype(torch.float64)
+    yield
+    torch.set_default_dtype(old)
 
 
 def fixed(seed=0, B=4, T=6):
     g = torch.Generator().manual_seed(seed)
-    r = lambda *s: torch.randn(*s, generator=g, dtype=torch.float64)  # noqa: E731
+    def r(*s):
+        return torch.randn(*s, generator=g, dtype=torch.float64)
     logits, old_logits = r(B, T, 5), r(B, T, 5)
     act = torch.randint(0, 5, (B, T), generator=g)
     return dict(logits=logits, old_logits=logits + 0.3 * old_logits, act=act, rew=r(B, T), val=r(B, T),
@@ -36,7 +44,11 @@ def ours(d, gamma=0.97, lam=0.9, vclip=0.2):
 
 def torchrl_reference(d, gamma=0.97, lam=0.9, vclip=0.2):
     from tensordict import TensorDict
-    from tensordict.nn import ProbabilisticTensorDictModule, ProbabilisticTensorDictSequential, TensorDictModule
+    from tensordict.nn import (
+        ProbabilisticTensorDictModule,
+        ProbabilisticTensorDictSequential,
+        TensorDictModule,
+    )
     from torchrl.objectives import ClipPPOLoss
     from torchrl.objectives.value.functional import generalized_advantage_estimate
 

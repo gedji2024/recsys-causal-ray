@@ -7,8 +7,9 @@ import torch
 import torchrl
 
 sys.path.insert(0, "tests")
-from test_ppo_reference import FIX, fixed, ours, torchrl_reference  # noqa: E402
+from test_ppo_reference import FIX, fixed, ours, torchrl_reference
 
+torch.set_default_dtype(torch.float64)
 cases, worst = [], 0.0
 for seed in (0, 1, 2):
     for vclip in (0.2, None):

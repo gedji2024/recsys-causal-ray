@@ -36,7 +36,7 @@ def warm_start(seed, steps, lr=5e-4, batch=128):
     rng = np.random.default_rng(seed)
     opt = torch.optim.AdamW(lm.parameters(), lr=lr, weight_decay=0.01)
     ab = task.splits["warm"]
-    for s in range(steps):
+    for _ in range(steps):
         x = ab[rng.integers(0, len(ab), batch)]
         loss = A.sft_loss(lm, task.prompts(x), *task.answers(x))
         opt.zero_grad()

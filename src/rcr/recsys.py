@@ -1,8 +1,8 @@
 """Popularity, implicit ALS and a small SASRec-style causal transformer."""
 import numpy as np
 import torch
-import torch.nn as nn
 import torch.nn.functional as F
+from torch import nn
 
 
 def popularity(items, times, n_items, window_days=None):

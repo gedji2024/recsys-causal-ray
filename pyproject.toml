@@ -17,4 +17,8 @@ testpaths = ["tests"]
 markers = ["reference: needs torchrl", "ray: starts a local Ray cluster"]
 
 [tool.ruff]
-line-length = 110
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B"]
+ignore = ["B023", "B905"]

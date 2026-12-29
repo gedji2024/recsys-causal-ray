@@ -1,0 +1,84 @@
+{
+ "what": "CPU smoke test of the code paths, tiny model, synthetic data. NOT a GPU result.",
+ "not_covered": [
+  "CUDA, NCCL, float16 GradScaler",
+  "vLLM cell"
+ ],
+ "movielens_windows_shape": [
+  11884,
+  51
+ ],
+ "seconds": 23.29695415496826,
+ "env": {
+  "python": "3.12.15",
+  "torch": "2.16.0+cpu",
+  "gpus": []
+ },
+ "smoke": true,
+ "runs": [
+  {
+   "name": "1gpu_fp32",
+   "repeat": 0,
+   "device": "cpu",
+   "processes": 1,
+   "amp": false,
+   "batch_per_process": 16,
+   "steps": 6,
+   "seconds": 0.08300908699948195,
+   "sequences_per_s": 1156.4998901939389,
+   "first_loss": 5.234582424163818,
+   "last_loss": 5.234582424163818,
+   "finite": true,
+   "replicas_in_sync": true,
+   "peak_gpu_mb": null
+  },
+  {
+   "name": "1gpu_amp",
+   "repeat": 0,
+   "device": "cpu",
+   "processes": 1,
+   "amp": true,
+   "batch_per_process": 16,
+   "steps": 6,
+   "seconds": 0.16112138899916317,
+   "sequences_per_s": 595.8240590918602,
+   "first_loss": 5.234592437744141,
+   "last_loss": 5.234592437744141,
+   "finite": true,
+   "replicas_in_sync": true,
+   "peak_gpu_mb": null
+  },
+  {
+   "name": "ddp2_amp_weak",
+   "repeat": 0,
+   "device": "cpu",
+   "processes": 2,
+   "amp": true,
+   "batch_per_process": 16,
+   "steps": 6,
+   "seconds": 0.2511713409994627,
+   "sequences_per_s": 764.4184214488496,
+   "first_loss": 5.218851566314697,
+   "last_loss": 5.218851566314697,
+   "finite": true,
+   "replicas_in_sync": true,
+   "peak_gpu_mb": null
+  },
+  {
+   "name": "ddp2_amp_strong",
+   "repeat": 0,
+   "device": "cpu",
+   "processes": 2,
+   "amp": true,
+   "batch_per_process": 8,
+   "steps": 6,
+   "seconds": 0.19427357600034156,
+   "sequences_per_s": 494.1485197134129,
+   "first_loss": 5.235184192657471,
+   "last_loss": 5.235184192657471,
+   "finite": true,
+   "replicas_in_sync": true,
+   "peak_gpu_mb": null
+  }
+ ]
+}

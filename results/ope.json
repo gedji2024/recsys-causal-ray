@@ -1,5 +1,5 @@
 {
- "created_utc": "2026-12-29T13:50:05Z",
+ "created_utc": "2026-12-29T14:02:51Z",
  "python": "3.12.15",
  "cpus": 4,
  "settings": [
@@ -20,7 +20,7 @@
    },
    "outcome_models": {
     "logistic": {
-     "cross_fitted_logloss": 0.031960072430516136,
+     "cross_fitted_logloss": 0.031917583693658845,
      "constant_logloss": 0.03213494198299853
     },
     "LightGBM": {
@@ -90,47 +90,32 @@
      "passes": true
     },
     {
-     "estimator": "IPW, wrong propensity (ignores position and time)",
-     "estimate": 0.0066631877617063994,
-     "se": 0.0002825146627672791,
-     "relative_error": -0.011796303255873813,
-     "diff_ci95": [
-      -0.0006389259394381905,
-      0.0004798474341727568
-     ],
-     "diff_ci95_hour_block": [
-      -0.0009545612910413251,
-      0.0009399097515899402
-     ],
-     "passes": true
-    },
-    {
      "estimator": "Direct method, logistic",
-     "estimate": 0.0060028485661563205,
-     "se": 2.7949683813413105e-06,
-     "relative_error": -0.10972985360513138,
+     "estimate": 0.006337036371494504,
+     "se": 2.7800161579378846e-06,
+     "relative_error": -0.06016714631659687,
      "diff_ci95": [
-      -0.0008194977046991945,
-      -0.0006602591916663971
+      -0.00048530788840302224,
+      -0.0003260733972862017
      ],
      "diff_ci95_hour_block": [
-      -0.0009419377197314022,
-      -0.0005385366441363
+      -0.0006076495236264505,
+      -0.00020717627350819187
      ],
      "passes": false
     },
     {
      "estimator": "DR, logistic",
-     "estimate": 0.006790008597949268,
-     "se": 0.00028168352549761127,
-     "relative_error": 0.007012234591375694,
+     "estimate": 0.006804069036866254,
+     "se": 0.00028164923057956507,
+     "relative_error": 0.0090975094196588,
      "diff_ci95": [
-      -0.0005104926582760619,
-      0.0006050558254963661
+      -0.0004963656876916012,
+      0.0006190497327458771
      ],
      "diff_ci95_hour_block": [
-      -0.0008102601527848432,
-      0.0010569862567630845
+      -0.0007962098905283138,
+      0.0010710599811497312
      ],
      "passes": true
     },
@@ -161,36 +146,6 @@
      "diff_ci95_hour_block": [
       -0.0007837039938969223,
       0.0010807575831444291
-     ],
-     "passes": true
-    },
-    {
-     "estimator": "DR, LightGBM, wrong propensity",
-     "estimate": 0.006817839579221211,
-     "se": 0.00028150388891426024,
-     "relative_error": 0.011139790284014156,
-     "diff_ci95": [
-      -0.00048231318633741886,
-      0.0006325383161016082
-     ],
-     "diff_ci95_hour_block": [
-      -0.0007837039938969223,
-      0.0010807575831444291
-     ],
-     "passes": true
-    },
-    {
-     "estimator": "DR, constant outcome, wrong propensity",
-     "estimate": 0.006750769259411046,
-     "se": 0.00028176964490970346,
-     "relative_error": 0.0011927288550799785,
-     "diff_ci95": [
-      -0.0005498990680086783,
-      0.0005659835581525374
-     ],
-     "diff_ci95_hour_block": [
-      -0.000843095801815702,
-      0.0010004913801346061
      ],
      "passes": true
     }
@@ -286,7 +241,7 @@
    },
    "outcome_models": {
     "logistic": {
-     "cross_fitted_logloss": 0.04024123976093499,
+     "cross_fitted_logloss": 0.04013062891470512,
      "constant_logloss": 0.04042879692662044
     },
     "LightGBM": {
@@ -356,7 +311,7 @@
      "passes": true
     },
     {
-     "estimator": "IPW, wrong propensity (ignores position and time)",
+     "estimator": "IPW, propensity = item frequency only",
      "estimate": 0.005244430071137027,
      "se": 6.255511237765376e-05,
      "relative_error": 0.023463746786490814,
@@ -372,33 +327,33 @@
     },
     {
      "estimator": "Direct method, logistic",
-     "estimate": 0.006665195005901732,
-     "se": 8.616933872560042e-07,
-     "relative_error": 0.3007296047945641,
+     "estimate": 0.005254411765152425,
+     "se": 6.743955442069195e-07,
+     "relative_error": 0.02541169953210933,
      "diff_ci95": [
-      0.0013330589711061129,
-      0.0017489366298475634
+      -7.772161208671651e-05,
+      0.0003381507315417799
      ],
      "diff_ci95_hour_block": [
-      0.0011707923941888373,
-      0.0019220323330915018
+      -0.00024012657818722524,
+      0.0005099166334770804
      ],
-     "passes": false
+     "passes": true
     },
     {
      "estimator": "DR, logistic",
-     "estimate": 0.004449219823721997,
-     "se": 0.00025838419983008684,
-     "relative_error": -0.13172353729640046,
+     "estimate": 0.004797369841495457,
+     "se": 0.0001826878278007843,
+     "relative_error": -0.06378118382786493,
      "diff_ci95": [
-      -0.0012224266437466302,
-      -0.00012752811965916367
+      -0.0007408850739726086,
+      8.723034611373467e-05
      ],
      "diff_ci95_hour_block": [
-      -0.0026690980845841855,
-      0.000553377160020098
+      -0.0016102503763788347,
+      0.0005505080458467512
      ],
-     "passes": false
+     "passes": true
     },
     {
      "estimator": "Direct method, LightGBM",
@@ -431,34 +386,34 @@
      "passes": true
     },
     {
-     "estimator": "DR, LightGBM, wrong propensity",
-     "estimate": 0.005237745257546486,
-     "se": 6.24542293320757e-05,
-     "relative_error": 0.022159188565455904,
+     "estimator": "DR, LightGBM, wrong propensity (assumes uniform logging)",
+     "estimate": 0.005285883933120224,
+     "se": 4.0514055754970795e-05,
+     "relative_error": 0.03155357243553307,
      "diff_ci95": [
-      -0.00012773898175380636,
-      0.00035483508599699117
+      -6.089141941231031e-05,
+      0.0003842648748029713
      ],
      "diff_ci95_hour_block": [
-      -0.0002699823820363139,
-      0.000497935205741168
+      -0.00019364479087158665,
+      0.0005245371283181931
      ],
      "passes": true
     },
     {
-     "estimator": "DR, constant outcome, wrong propensity",
-     "estimate": 0.005244430071137028,
-     "se": 6.251362853220305e-05,
-     "relative_error": 0.023463746786490984,
+     "estimator": "DR, constant outcome, wrong propensity (assumes uniform logging)",
+     "estimate": 0.006742727014339116,
+     "se": 4.05265510504923e-05,
+     "relative_error": 0.3158601716578579,
      "diff_ci95": [
-      -0.00012111325053974916,
-      0.000361578981964018
+      0.0013959429235588115,
+      0.0018411166942696336
      ],
      "diff_ci95_hour_block": [
-      -0.00029385856527569206,
-      0.0005320105043828732
+      0.0012744292713390924,
+      0.0019809135489466203
      ],
-     "passes": true
+     "passes": false
     }
    ],
    "sensitivity_gamma_bounds_snipw": {
@@ -552,7 +507,7 @@
    },
    "outcome_models": {
     "logistic": {
-     "cross_fitted_logloss": 0.030234915868511958,
+     "cross_fitted_logloss": 0.03021377710720235,
      "constant_logloss": 0.030496465057269936
     },
     "LightGBM": {
@@ -622,47 +577,32 @@
      "passes": false
     },
     {
-     "estimator": "IPW, wrong propensity (ignores position and time)",
-     "estimate": 0.007120055369033153,
-     "se": 0.00023454074497568088,
-     "relative_error": 0.11610586826663524,
-     "diff_ci95": [
-      0.0002775931715481225,
-      0.0012037720541575453
-     ],
-     "diff_ci95_hour_block": [
-      -2.756643710283265e-05,
-      0.0015072585390658723
-     ],
-     "passes": false
-    },
-    {
      "estimator": "Direct method, logistic",
-     "estimate": 0.006101705556708188,
-     "se": 1.4768744547240178e-06,
-     "relative_error": -0.043525783816775396,
+     "estimate": 0.006447230344078569,
+     "se": 1.3790271146265716e-06,
+     "relative_error": 0.010637031333920714,
      "diff_ci95": [
-      -0.0003337387094970799,
-      -0.0002215956894471825
+      1.1795650988145285e-05,
+      0.00012391952480835514
      ],
      "diff_ci95_hour_block": [
-      -0.00041832109838212984,
-      -0.00012195806817173518
+      -7.26057425366958e-05,
+      0.00021775474648059643
      ],
      "passes": false
     },
     {
      "estimator": "DR, logistic",
-     "estimate": 0.00712169368863508,
-     "se": 0.00023373617977698213,
-     "relative_error": 0.11636268342143856,
+     "estimate": 0.007124010491134373,
+     "se": 0.00023373752086094,
+     "relative_error": 0.11672585431422713,
      "diff_ci95": [
-      0.0002807967995577858,
-      0.0012038450653517351
+      0.0002831109929993149,
+      0.0012061644769087924
      ],
      "diff_ci95_hour_block": [
-      -1.0544172846852656e-05,
-      0.001559181924871619
+      -5.530000917091213e-06,
+      0.001560444914373935
      ],
      "passes": false
     },
@@ -693,36 +633,6 @@
      "diff_ci95_hour_block": [
       3.504499331254698e-06,
       0.001566218254762574
-     ],
-     "passes": false
-    },
-    {
-     "estimator": "DR, LightGBM, wrong propensity",
-     "estimate": 0.007130175987172773,
-     "se": 0.000233639637019387,
-     "relative_error": 0.11769232802160333,
-     "diff_ci95": [
-      0.00028946691993397665,
-      0.0012121395420509311
-     ],
-     "diff_ci95_hour_block": [
-      3.504499331254698e-06,
-      0.001566218254762574
-     ],
-     "passes": false
-    },
-    {
-     "estimator": "DR, constant outcome, wrong propensity",
-     "estimate": 0.007128054652688991,
-     "se": 0.00023386253780934807,
-     "relative_error": 0.1173597977612064,
-     "diff_ci95": [
-      0.0002869119350782501,
-      0.0012104518579390943
-     ],
-     "diff_ci95_hour_block": [
-      -1.614058139299622e-05,
-      0.0015476546249694868
      ],
      "passes": false
     }
@@ -818,7 +728,7 @@
    },
    "outcome_models": {
     "logistic": {
-     "cross_fitted_logloss": 0.038469584459282884,
+     "cross_fitted_logloss": 0.03841689862454687,
      "constant_logloss": 0.03860470412285622
     },
     "LightGBM": {
@@ -888,7 +798,7 @@
      "passes": false
     },
     {
-     "estimator": "IPW, wrong propensity (ignores position and time)",
+     "estimator": "IPW, propensity = item frequency only",
      "estimate": 0.0048036672963133395,
      "se": 4.568053987224149e-05,
      "relative_error": -0.002359190635822992,
@@ -904,31 +814,31 @@
     },
     {
      "estimator": "Direct method, logistic",
-     "estimate": 0.006043533920317602,
-     "se": 4.0770147863224635e-07,
-     "relative_error": 0.2551402292812381,
+     "estimate": 0.004823711230835401,
+     "se": 3.1327962874226867e-07,
+     "relative_error": 0.001803597048240506,
      "diff_ci95": [
-      0.0010825912752746281,
-      0.001374422840162938
+      -0.0001372305180969184,
+      0.00015459925457008236
      ],
      "diff_ci95_hour_block": [
-      0.0009659253015433436,
-      0.0014636701842201671
+      -0.00025523836644207365,
+      0.0002446515583464243
      ],
-     "passes": false
+     "passes": true
     },
     {
      "estimator": "DR, logistic",
-     "estimate": 0.004361550847198005,
-     "se": 0.00011926906317090708,
-     "relative_error": -0.0941793323985858,
+     "estimate": 0.004510013301899994,
+     "se": 9.499029904653523e-05,
+     "relative_error": -0.063346180489261,
      "diff_ci95": [
-      -0.0007290407974957498,
-      -0.00017791123330587782
+      -0.000541557135438999,
+      -6.846998595865075e-05
      ],
      "diff_ci95_hour_block": [
-      -0.001163214628624289,
-      0.00011060572775166368
+      -0.0007536675052666409,
+      0.00011485883896013969
      ],
      "passes": false
     },
@@ -963,34 +873,34 @@
      "passes": false
     },
     {
-     "estimator": "DR, LightGBM, wrong propensity",
-     "estimate": 0.0048155437946241705,
-     "se": 4.562997209712649e-05,
-     "relative_error": 0.00010735807714118172,
+     "estimator": "DR, LightGBM, wrong propensity (assumes uniform logging)",
+     "estimate": 0.0049474539186554565,
+     "se": 2.856536964824002e-05,
+     "relative_error": 0.027502869627847253,
      "diff_ci95": [
-      -0.00017062352712208484,
-      0.00017165739117278833
+      -2.385900193885686e-05,
+      0.0002887131140521322
      ],
      "diff_ci95_hour_block": [
-      -0.000285785698439944,
-      0.00026474156356737314
+      -0.00013139910231163267,
+      0.0003717851137644522
      ],
      "passes": true
     },
     {
-     "estimator": "DR, constant outcome, wrong propensity",
-     "estimate": 0.004803667296313341,
-     "se": 4.5715445278839413e-05,
-     "relative_error": -0.002359190635822632,
+     "estimator": "DR, constant outcome, wrong propensity (assumes uniform logging)",
+     "estimate": 0.006379372756180319,
+     "se": 2.8570292645482265e-05,
+     "relative_error": 0.3248883003608363,
      "diff_ci95": [
-      -0.0001825876284351688,
-      0.00015986849586421367
+      0.0014080563787561462,
+      0.0017206354084068546
      ],
      "diff_ci95_hour_block": [
-      -0.0003600495617609285,
-      0.00029544668336196927
+      0.0012913106906527142,
+      0.0018124921025875734
      ],
-     "passes": true
+     "passes": false
     }
    ],
    "sensitivity_gamma_bounds_snipw": {
@@ -1068,6 +978,72 @@
    }
   }
  ],
+ "policy_reconstruction_exploratory": {
+  "men": {
+   "static average policy": {
+    "estimate": 0.006182640204241607,
+    "relative_error": -0.08306532489101603,
+    "relative_se": 0.033568209284586405
+   },
+   "last value before the click time minus 3600 s": {
+    "estimate": 0.006059664442590991,
+    "relative_error": -0.10130360761981339,
+    "relative_se": 0.03788392968292323
+   },
+   "last value before the click time minus 600 s": {
+    "estimate": 0.0060899323927298835,
+    "relative_error": -0.09681463007785973,
+    "relative_se": 0.037643510695820656
+   },
+   "last value before the click time minus 0 s": {
+    "estimate": 0.005981165537509325,
+    "relative_error": -0.11294561906632894,
+    "relative_se": 0.03707552924934171
+   },
+   "first value after the click time plus 600 s": {
+    "estimate": 0.006573735958979175,
+    "relative_error": -0.02506271646480185,
+    "relative_se": 0.038418181361625475
+   },
+   "first value after the click time plus 3600 s": {
+    "estimate": 0.006758974477070195,
+    "relative_error": 0.002409627839971451,
+    "relative_se": 0.04072366132052113
+   }
+  },
+  "women": {
+   "static average policy": {
+    "estimate": 0.006420452621495889,
+    "relative_error": 0.006439483454822703,
+    "relative_se": 0.023632871695168083
+   },
+   "last value before the click time minus 3600 s": {
+    "estimate": 0.006389828315139268,
+    "relative_error": 0.0016389634778466444,
+    "relative_se": 0.030597414832461027
+   },
+   "last value before the click time minus 600 s": {
+    "estimate": 0.006740335848839028,
+    "relative_error": 0.05658285014134168,
+    "relative_se": 0.03292429055070358
+   },
+   "last value before the click time minus 0 s": {
+    "estimate": 0.006677396940681201,
+    "relative_error": 0.04671684754777128,
+    "relative_se": 0.03244825521168261
+   },
+   "first value after the click time plus 600 s": {
+    "estimate": 0.0070952077679394985,
+    "relative_error": 0.1122108770122705,
+    "relative_se": 0.03332170963298097
+   },
+   "first value after the click time plus 3600 s": {
+    "estimate": 0.006939895422556702,
+    "relative_error": 0.08786485565267377,
+    "relative_se": 0.03314175748483759
+   }
+  }
+ },
  "hidden_confounding": {
   "men": {
    "rows_kept": 248987,
