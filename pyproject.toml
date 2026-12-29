@@ -17,8 +17,9 @@ testpaths = ["tests"]
 markers = ["reference: needs torchrl", "ray: starts a local Ray cluster"]
 
 [tool.ruff]
-line-length = 120
+line-length = 140
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B"]
+per-file-ignores = {"scripts/make_notebook.py" = ["E501"]}
 ignore = ["B023", "B905"]

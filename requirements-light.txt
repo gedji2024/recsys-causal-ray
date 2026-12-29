@@ -1,0 +1,18 @@
+# Direct dependencies, pinned to the versions that produced results/. Full freeze: requirements-lock.txt
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.16.0+cpu
+numpy==2.6.0
+scipy==1.18.1
+pandas==3.1.2
+pyarrow==27.0.0
+scikit-learn==1.10.0
+lightgbm==4.7.0
+onnx==1.24.0
+onnxruntime==1.32.0
+onnxscript==0.7.2
+transformers==5.27.1
+fastapi==0.170.2
+uvicorn==0.58.0
+httpx==0.29.0
+pytest==9.2.0
+ruff==0.17.8
