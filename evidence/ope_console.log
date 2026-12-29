@@ -1,0 +1,52 @@
+
+ men: Random -> BTS reference 0.006743 {'mean_weight': 0.9829082499768109, 'max_weight': 21.622761232217787, 'ess': 82793.78921348114, 'ess_fraction': 0.18278832542622048, 'share_of_weight_in_top_0.1pct_rows': 0.018494774626060948, 'p99_weight': 9.891650951482942, 'p99.9_weight': 16.44010133912414}
+                    estimator  estimate        se  relative_error  passes
+0            naive (log mean)  0.005124  0.000106       -0.240041   False
+1                         IPW  0.006663  0.000283       -0.011796    True
+2                       SNIPW  0.006779  0.000287        0.005388    True
+3  IPW, weights capped at 100  0.006663  0.000283       -0.011796    True
+4     Direct method, logistic  0.006337  0.000003       -0.060167   False
+5                DR, logistic  0.006804  0.000282        0.009098    True
+6     Direct method, LightGBM  0.006326  0.000003       -0.061738   False
+7                DR, LightGBM  0.006818  0.000282        0.011140    True
+
+ men: BTS -> Random reference 0.005124 {'mean_weight': 1.1016392819866225, 'max_weight': 29411.764705882353, 'ess': 1513.0915423716262, 'ess_fraction': 0.00037106249201371896, 'share_of_weight_in_top_0.1pct_rows': 0.20371832906123816, 'p99_weight': 12.38390092879257, 'p99.9_weight': 51.150895140664964}
+                                                           estimator  estimate            se  relative_error  passes
+0                                                   naive (log mean)  0.006743  4.052655e-05        0.315860   False
+1                                                                IPW  0.005253  1.211911e-04        0.025045    True
+2                                                              SNIPW  0.004768  1.643671e-04       -0.069528    True
+3                                         IPW, weights capped at 100  0.005238  1.173399e-04        0.022222    True
+4                              IPW, propensity = item frequency only  0.005244  6.255511e-05        0.023464    True
+5                                            Direct method, logistic  0.005254  6.743955e-07        0.025412    True
+6                                                       DR, logistic  0.004797  1.826878e-04       -0.063781    True
+7                                            Direct method, LightGBM  0.005286  5.643118e-07        0.031545    True
+8                                                       DR, LightGBM  0.004844  1.734172e-04       -0.054746    True
+9           DR, LightGBM, wrong propensity (assumes uniform logging)  0.005286  4.051406e-05        0.031554    True
+10  DR, constant outcome, wrong propensity (assumes uniform logging)  0.006743  4.052655e-05        0.315860   False
+{'rows_kept': 248987, 'truth_uniform_log': 0.005124197205424894, 'truth_se': 0.00010608968954924399, 'naive': {'estimate': 0.005474181382963769, 'se': 0.00014787002920571836, 'relative_error': 0.06830029436969243}, 'IPW, confounder ignored': {'estimate': 0.005523172730196469, 'se': 0.00014929164868958086, 'relative_error': 0.07786107926314534}, 'IPW, confounder used': {'estimate': 0.005192535244304709, 'se': 0.00018125816183477473, 'relative_error': 0.013336340531052704}, 'gamma_needed_to_cover_truth': np.float64(1.04)}
+
+ women: Random -> BTS reference 0.006379 {'mean_weight': 0.9983386834831649, 'max_weight': 38.584266850240944, 'ess': 144254.428173517, 'ess_fraction': 0.16684817360180548, 'share_of_weight_in_top_0.1pct_rows': 0.030845610739936143, 'p99_weight': 10.485037217074282, 'p99.9_weight': 22.566820276497694}
+                    estimator  estimate        se  relative_error  passes
+0            naive (log mean)  0.004815  0.000074       -0.245219   False
+1                         IPW  0.007120  0.000235        0.116106   False
+2                       SNIPW  0.007132  0.000234        0.117963   False
+3  IPW, weights capped at 100  0.007120  0.000235        0.116106   False
+4     Direct method, logistic  0.006447  0.000001        0.010637   False
+5                DR, logistic  0.007124  0.000234        0.116726   False
+6     Direct method, LightGBM  0.006446  0.000002        0.010464   False
+7                DR, LightGBM  0.007130  0.000234        0.117692   False
+
+ women: BTS -> Random reference 0.004815 {'mean_weight': 1.0397565750320477, 'max_weight': 21739.130434782608, 'ess': 6008.643825125903, 'ess_fraction': 0.0007737616568683116, 'share_of_weight_in_top_0.1pct_rows': 0.18726438875277177, 'p99_weight': 12.422360248447204, 'p99.9_weight': 55.0357732526142}
+                                                           estimator  estimate            se  relative_error  passes
+0                                                   naive (log mean)  0.006379  2.857029e-05        0.324888   False
+1                                                                IPW  0.004603  8.633309e-05       -0.043940    True
+2                                                              SNIPW  0.004427  1.004893e-04       -0.080497   False
+3                                         IPW, weights capped at 100  0.004570  7.737089e-05       -0.050936   False
+4                              IPW, propensity = item frequency only  0.004804  4.568054e-05       -0.002359    True
+5                                            Direct method, logistic  0.004824  3.132796e-07        0.001804    True
+6                                                       DR, logistic  0.004510  9.499030e-05       -0.063346   False
+7                                            Direct method, LightGBM  0.004947  2.960187e-07        0.027501    True
+8                                                       DR, LightGBM  0.004468  9.806455e-05       -0.072119   False
+9           DR, LightGBM, wrong propensity (assumes uniform logging)  0.004947  2.856537e-05        0.027503    True
+10  DR, constant outcome, wrong propensity (assumes uniform logging)  0.006379  2.857029e-05        0.324888   False
+{'rows_kept': 476101, 'truth_uniform_log': 0.004815026862598819, 'truth_se': 7.444707942226789e-05, 'naive': {'estimate': 0.00476579549297313, 'se': 9.981165508520067e-05, 'relative_error': -0.010224526473174733}, 'IPW, confounder ignored': {'estimate': 0.0050108442759604545, 'se': 0.00010602442674226425, 'relative_error': 0.04066797942139555}, 'IPW, confounder used': {'estimate': 0.004719927674858609, 'se': 0.00012780093364412392, 'relative_error': -0.019750499935712096}, 'gamma_needed_to_cover_truth': np.float64(1.03)}

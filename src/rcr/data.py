@@ -32,8 +32,8 @@ def download(name):
 
 def save_json(name, obj):
     RESULTS.mkdir(parents=True, exist_ok=True)
-    obj = {"created_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-           "python": platform.python_version(), "cpus": os.cpu_count(), **obj}
+    obj = {**obj, "created_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+           "python": platform.python_version(), "cpus": os.cpu_count()}
     (RESULTS / name).write_text(json.dumps(obj, indent=1, default=float))
     return obj
 

@@ -1,5 +1,6 @@
 """Does Ray help on one 4-core machine? Tune, Train and Data against plain alternatives."""
 import argparse
+import json
 import os
 import time
 import zipfile
@@ -12,7 +13,7 @@ import pandas as pd
 import pyarrow.csv as pc
 import torch
 
-from rcr.data import download, eval_cases, load_movielens, save_json
+from rcr.data import RESULTS, download, eval_cases, load_movielens, save_json
 from rcr.recsys import SASRec, train_sasrec, windows
 
 CFG = [{"d": 64, "layers": 1, "lr": lr, "epochs": 2, "dropout": 0.2} for lr in (5e-4, 1e-3, 2e-3, 4e-3)]
@@ -98,7 +99,8 @@ def train_loop(cfg):
     c = ray.train.get_context()
     model = rt.prepare_model(AllScores(cfg["n"]))
     s = step_loop(model, torch.from_numpy(cfg["data"]), cfg["batch"], c.get_world_rank(), c.get_world_size())
-    ray.train.report({"loop_s": s})
+    if c.get_world_rank() == 0:   # Ray Train only returns metrics reported with a checkpoint
+        Path(cfg["out"]).write_text(str(s))
 
 
 def train_case(hist, n, reps):
@@ -112,13 +114,14 @@ def train_case(hist, n, reps):
         loops.append(("single", step_loop(AllScores(n), torch.from_numpy(data), 128)))
 
     def ddp():
-        r = TorchTrainer(train_loop, train_loop_config={"n": n, "data": data, "batch": 128, "threads": 2},
+        out = Path("/tmp/rcr_loop_s")
+        out.unlink(missing_ok=True)
+        r = TorchTrainer(train_loop, train_loop_config={"n": n, "data": data, "batch": 128, "threads": 2, "out": str(out)},
                          torch_config=TorchConfig(backend="gloo"), run_config=RunConfig(storage_path="/tmp/ray_results"),
-                         scaling_config=ScalingConfig(num_workers=2, resources_per_worker={"CPU": 1.5},
-                                                      trainer_resources={"CPU": 0})).fit()
+                         scaling_config=ScalingConfig(num_workers=2, resources_per_worker={"CPU": 2})).fit()
         if r.error:
             raise r.error
-        loops.append(("ray", r.metrics["loop_s"]))
+        loops.append(("ray", float(out.read_text())))
     out = repeat({"one process, 4 threads": single, "Ray Train, 2 DDP workers x 2 threads": ddp}, reps)
     for k, tag in zip(out, ("single", "ray"), strict=True):
         v = [s for t, s in loops if t == tag]
@@ -129,10 +132,12 @@ def train_case(hist, n, reps):
 def data_case(reps):
     path = Path("/tmp/rcr_men.csv")
     if not path.exists():
+        part_file = path.with_suffix(".part")
         with zipfile.ZipFile(download("obd.zip")) as z, z.open("open_bandit_dataset/bts/men/men.csv") as f, \
-                open(path, "wb") as g:
+                open(part_file, "wb") as g:
             while b := f.read(1 << 24):
                 g.write(b)
+        part_file.rename(path)
     cols = [*UF, "click"]
     truth = []
 
@@ -172,7 +177,9 @@ def main():
     env = {"PYTHONPATH": os.path.abspath("src") + ":" + os.path.abspath("scripts")}
     up, _ = timed(lambda: ray.init(num_cpus=4, object_store_memory=1_200_000_000, include_dashboard=False,
                                    log_to_driver=False, runtime_env={"env_vars": env}))
-    out = {"ray": ray.__version__, "ray_startup_s": up, "criterion": "Ray median <= 0.8 x best simple median"}
+    old = RESULTS / "ray_benchmark.json"      # parts can be run one at a time, each with a fresh Ray
+    out = json.loads(old.read_text()) if old.exists() and len(a.cases) < 3 else {}
+    out |= {"ray": ray.__version__, "ray_startup_s": up, "criterion": "Ray median <= 0.8 x best single-process median"}
     hist, _, info = eval_cases(load_movielens(), "train", "val")
     n = info["n_items"]
     fns = {"data": lambda: data_case(a.repeats), "train": lambda: train_case(hist, n, a.repeats),
@@ -181,7 +188,10 @@ def main():
         d = fns[c]()
         ray_s = next(v["median"] for k, v in d.items() if k.startswith("Ray"))
         best = min(v["median"] for k, v in d.items() if isinstance(v, dict) and not k.startswith("Ray"))
-        d["ray_over_best_simple"], d["ray_helps"] = ray_s / best, ray_s <= 0.8 * best
+        d["ray_over_best_simple"], d["ray_helps_against_best_simple"] = ray_s / best, ray_s <= 0.8 * best
+        # the written criterion says single process; the process pool is an extra, harder comparison
+        one = min(v["median"] for k, v in d.items() if isinstance(v, dict) and "one" in k)
+        d["ray_over_best_single_process"], d["criterion_A3_ray_helps"] = ray_s / one, ray_s <= 0.8 * one
         out[c] = d
         save_json("ray_benchmark.json", out)
         print(c, d["ray_over_best_simple"], flush=True)

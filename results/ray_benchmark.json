@@ -1,0 +1,104 @@
+{
+ "ray": "2.61.0",
+ "ray_startup_s": 2.8556716160001088,
+ "criterion": "Ray median <= 0.8 x best single-process median",
+ "data": {
+  "pandas, one thread": {
+   "seconds": [
+    2.4671498220013746,
+    2.0768278799987456,
+    2.14965077800116
+   ],
+   "median": 2.14965077800116
+  },
+  "pyarrow, one process": {
+   "seconds": [
+    1.6217177189992071,
+    1.364631501999611,
+    1.1472441060013807
+   ],
+   "median": 1.364631501999611
+  },
+  "Ray Data": {
+   "seconds": [
+    6.194211797999742,
+    4.006566981001015,
+    3.858926373999566
+   ],
+   "median": 4.006566981001015
+  },
+  "rows": 4077727,
+  "csv": "bts/men, 1.33 GB uncompressed",
+  "ray_over_best_simple": 2.9360065154073784,
+  "ray_helps_against_best_simple": false,
+  "ray_over_best_single_process": 2.9360065154073784,
+  "criterion_A3_ray_helps": false
+ },
+ "created_utc": "2026-12-29T15:19:20Z",
+ "python": "3.12.15",
+ "cpus": 4,
+ "train": {
+  "one process, 4 threads": {
+   "seconds": [
+    11.743257030000677,
+    11.431134943999496,
+    10.784877842001151
+   ],
+   "median": 11.431134943999496,
+   "training_loop_only_seconds": [
+    10.768576178999865,
+    11.415718703001403,
+    10.779326376001336
+   ],
+   "training_loop_only_median": 10.779326376001336
+  },
+  "Ray Train, 2 DDP workers x 2 threads": {
+   "seconds": [
+    18.591587557999446,
+    17.61049107299914,
+    17.608477399999174
+   ],
+   "median": 17.61049107299914,
+   "training_loop_only_seconds": [
+    9.925527842999145,
+    9.93084097999963,
+    9.817053928998575
+   ],
+   "training_loop_only_median": 9.925527842999145
+  },
+  "ray_over_best_simple": 1.5405724067882998,
+  "ray_helps_against_best_simple": false,
+  "ray_over_best_single_process": 1.5405724067882998,
+  "criterion_A3_ray_helps": false
+ },
+ "tune": {
+  "one process, 4 threads, sequential trials": {
+   "seconds": [
+    86.56020757899933,
+    87.49211380900124,
+    90.61384663900026
+   ],
+   "median": 87.49211380900124
+  },
+  "4 processes from the standard library": {
+   "seconds": [
+    66.65341442099998,
+    66.88613658100076,
+    66.62617406900063
+   ],
+   "median": 66.65341442099998
+  },
+  "Ray Tune, 4 trials at once": {
+   "seconds": [
+    67.59897834000003,
+    67.2231907710011,
+    67.19264620800095
+   ],
+   "median": 67.2231907710011
+  },
+  "ray_over_best_simple": 1.0085483445214414,
+  "ray_helps_against_best_simple": false,
+  "ray_over_best_single_process": 0.768334285736335,
+  "criterion_A3_ray_helps": true
+ }
+}

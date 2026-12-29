@@ -57,7 +57,7 @@ def stop(kind, p):
 
 async def load(url, bodies, conc, seconds):
     lat, err, pos = [], 0, 0
-    head = {"Content-Type": "application/json"}
+    head = {"Content-Type": "application/json", "Accept-Encoding": "identity"}   # Triton would gzip, the others not
     async with aiohttp.ClientSession(connector=aiohttp.TCPConnector(limit=conc)) as s:
         end = time.perf_counter() + seconds
 
@@ -107,7 +107,8 @@ def main():
                     o = {x["name"]: np.array(x["data"]) for x in httpx.post(url, content=shapes[1][i]).json()["outputs"]}
                     same &= bool((o["items"] == ri[i]).all())
                     diff = max(diff, float(np.abs(o["scores"] - rs[i]).max()))
-                meta.setdefault(kind, []).append({"startup_s": up, "same_top10_256_requests": same,
+                who = httpx.get(f"http://127.0.0.1:{PORTS[kind]}/v2").json() if kind == "triton" else {}
+                meta.setdefault(kind, []).append({"startup_s": up, "reported": who.get("version"), "same_top10_256_requests": same,
                                                   "max_abs_score_diff": diff})
                 for bs, conc in ((1, 1), (1, 8), (1, 32), (32, 4)):
                     asyncio.run(load(url, shapes[bs], conc, 2))   # warm-up, discarded

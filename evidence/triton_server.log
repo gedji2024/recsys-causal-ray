@@ -1,0 +1,68 @@
+W1229 15:00:50.571983 559 pinned_memory_manager.cc:273] "Unable to allocate pinned system memory, pinned memory pool will not be available: CUDA driver version is insufficient for CUDA runtime version"
+I1229 15:00:50.572130 559 cuda_memory_manager.cc:117] "CUDA memory pool disabled"
+E1229 15:00:50.572196 559 server.cc:248] "CudaDriverHelper has not been initialized."
+I1229 15:00:50.573806 559 model_lifecycle.cc:478] "loading: sasrec:1"
+I1229 15:00:50.577277 559 onnxruntime.cc:3452] "TRITONBACKEND_Initialize: onnxruntime"
+I1229 15:00:50.577315 559 onnxruntime.cc:3462] "Triton TRITONBACKEND API version: 1.19"
+I1229 15:00:50.577322 559 onnxruntime.cc:3468] "'onnxruntime' TRITONBACKEND API version: 1.19"
+I1229 15:00:50.577331 559 onnxruntime.cc:3498] "backend configuration:\n{\"cmdline\":{\"auto-complete-config\":\"false\",\"backend-directory\":\"/opt/tritonserver/backends\",\"min-compute-capability\":\"6.000000\",\"default-max-batch-size\":\"4\"}}"
+I1229 15:00:50.593674 559 onnxruntime.cc:3563] "TRITONBACKEND_ModelInitialize: sasrec (version 1)"
+I1229 15:00:50.594314 559 onnxruntime.cc:3628] "TRITONBACKEND_ModelInstanceInitialize: sasrec_0_0 (CPU device 0)"
+I1229 15:00:50.594320 559 onnxruntime.cc:3628] "TRITONBACKEND_ModelInstanceInitialize: sasrec_0_1 (CPU device 0)"
+I1229 15:00:50.630527 559 model_lifecycle.cc:854] "successfully loaded 'sasrec'"
+I1229 15:00:50.630630 559 server.cc:640] 
++------------------+------+
+| Repository Agent | Path |
++------------------+------+
++------------------+------+
+
+I1229 15:00:50.630681 559 server.cc:667] 
++-------------+-----------------------------------------------------------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| Backend     | Path                                                            | Config                                                                                                                                                         |
++-------------+-----------------------------------------------------------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| onnxruntime | /opt/tritonserver/backends/onnxruntime/libtriton_onnxruntime.so | {"cmdline":{"auto-complete-config":"false","backend-directory":"/opt/tritonserver/backends","min-compute-capability":"6.000000","default-max-batch-size":"4"}} |
++-------------+-----------------------------------------------------------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+I1229 15:00:50.630716 559 server.cc:710] 
++--------+---------+--------+
+| Model  | Version | Status |
++--------+---------+--------+
+| sasrec | 1       | READY  |
++--------+---------+--------+
+
+W1229 15:00:50.635435 559 metrics.cc:983] "Cannot get CUDA device count, GPU metrics will not be available"
+I1229 15:00:50.635549 559 metrics.cc:892] "Collecting CPU metrics"
+I1229 15:00:50.635634 559 tritonserver.cc:2665] 
++----------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| Option                           | Value                                                                                                                                                                                                           |
++----------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| server_id                        | triton                                                                                                                                                                                                          |
+| server_version                   | 2.76.0                                                                                                                                                                                                          |
+| server_extensions                | classification sequence model_repository model_repository(unload_dependents) schedule_policy model_configuration system_shared_memory cuda_shared_memory binary_tensor_data parameters statistics trace logging |
+| model_repository_path[0]         | /models                                                                                                                                                                                                         |
+| model_control_mode               | MODE_NONE                                                                                                                                                                                                       |
+| strict_model_config              | 1                                                                                                                                                                                                               |
+| model_config_name                |                                                                                                                                                                                                                 |
+| rate_limit                       | OFF                                                                                                                                                                                                             |
+| pinned_memory_pool_byte_size     | 268435456                                                                                                                                                                                                       |
+| min_supported_compute_capability | 6.0                                                                                                                                                                                                             |
+| strict_readiness                 | 1                                                                                                                                                                                                               |
+| exit_timeout                     | 30                                                                                                                                                                                                              |
+| cache_enabled                    | 0                                                                                                                                                                                                               |
++----------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+I1229 15:00:50.638130 559 grpc_server.cc:2635] "Started GRPCInferenceService at 0.0.0.0:8001"
+I1229 15:00:50.638354 559 http_server.cc:5022] "Started HTTPService at 0.0.0.0:8000"
+I1229 15:00:50.679267 559 http_server.cc:421] "Started Metrics Service at 0.0.0.0:8002"
+Signal (15) received.
+I1229 15:01:32.658571 559 grpc_server.cc:2713] "Timeout 30: Found 18 gRPC service connections and inference handlers"
+I1229 15:01:33.658712 559 server.cc:312] "Waiting for in-flight requests to complete."
+I1229 15:01:33.658800 559 server.cc:328] "Timeout 29: Found 0 model versions that have in-flight inferences"
+I1229 15:01:33.659111 559 server.cc:343] "All models are stopped, unloading models"
+I1229 15:01:33.659120 559 server.cc:352] "Timeout 29: Found 1 live models and 0 in-flight non-inference requests"
+I1229 15:01:33.659273 559 onnxruntime.cc:3680] "TRITONBACKEND_ModelInstanceFinalize: delete instance state"
+I1229 15:01:33.668739 559 onnxruntime.cc:3680] "TRITONBACKEND_ModelInstanceFinalize: delete instance state"
+I1229 15:01:33.673273 559 onnxruntime.cc:3604] "TRITONBACKEND_ModelFinalize: delete model state"
+I1229 15:01:33.673402 559 model_lifecycle.cc:641] "successfully unloaded 'sasrec' version 1"
+I1229 15:01:34.659233 559 server.cc:352] "Timeout 28: Found 0 live models and 0 in-flight non-inference requests"
+W1229 15:01:35.644061 559 metrics.cc:387] "Unable to destroy DCGM group: Setting not configured"

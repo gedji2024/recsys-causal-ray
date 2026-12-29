@@ -51,3 +51,8 @@ computed. Changes after that point must be listed under "Amendments".
      exploratory and does not change any pass or fail.
 2. PPO, before any held-out test number: "same CPU wall time" is implemented as the same process
    CPU time on one thread, so that several runs can share the machine.
+3. Serving, after a first full run: Triton gzips its replies when the client accepts it and the other
+   servers do not. The client now asks for uncompressed replies and the whole benchmark was run
+   again. The first run is kept in `evidence/serving_first_run_gzip_allowed.json`.
+4. Ray: the benchmark also compares Ray Tune with a standard-library process pool. The written
+   criterion (single process) is kept; the harder comparison is reported next to it.
