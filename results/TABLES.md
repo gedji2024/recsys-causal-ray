@@ -125,3 +125,29 @@ Reference click rate 0.004815; log rows 7,765,497; effective sample 6,009 rows (
 | data | 2.94 | no | 2.94 |
 | train | 1.54 | no | 1.54 |
 | tune | 0.77 | yes | 1.01 |
+
+## PPO, partial: 13 of 25 planned runs, strict accuracy on 1,000 held-out sums (%)
+
+| arm | seed | before | after | after, lax rule |
+|---|---|---|---|---|
+| best_of | 0 | 27.4% | 89.0% | 89.6% |
+| best_of | 1 | 69.7% | 96.3% | 96.9% |
+| ppo_lax | 0 | 27.4% | 39.1% | 65.0% |
+| ppo_lax | 1 | 69.7% | 89.7% | 90.6% |
+| ppo_strict | 0 | 27.4% | 66.7% | 67.1% |
+| ppo_strict | 1 | 69.7% | 91.7% | 92.5% |
+| ppo_strict | 2 | 39.4% | 88.4% | 89.0% |
+| ppo_strict | 3 | 28.4% | 76.9% | 77.6% |
+| ppo_strict | 4 | 54.2% | 85.5% | 86.1% |
+| sft_gold | 0 | 27.4% | 98.8% | 98.9% |
+| sft_gold | 1 | 69.7% | 100.0% | 100.0% |
+| sft_warm | 0 | 27.4% | 91.5% | 91.7% |
+| sft_warm | 1 | 69.7% | 98.3% | 98.3% |
+
+## PPO strict, 5 seeds, mean and 95% t-interval (%)
+
+| before | after | gain | lax minus strict |
+|---|---|---|---|
+| 43.8 [21.4, 66.2] | 81.8 [69.3, 94.4] | 38.0 [23.7, 52.4] | 0.6 [0.4, 0.8] |
+
+Rule without learning (add columns, forget the carry): 30.8%. The comparison between arms was NOT DONE: it needs 5 seeds per arm.

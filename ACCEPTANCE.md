@@ -56,3 +56,10 @@ computed. Changes after that point must be listed under "Amendments".
    again. The first run is kept in `evidence/serving_first_run_gzip_allowed.json`.
 4. Ray: the benchmark also compares Ray Tune with a standard-library process pool. The written
    criterion (single process) is kept; the harder comparison is reported next to it.
+5. PPO: the machine was suspended for more than nine hours while four seed-0 test runs (`sft_gold`,
+   `sft_warm`, `best_of`, `ppo_lax`) were in progress. The CPU clock counted the pause, so they stopped
+   early (about 34,800 "CPU seconds" recorded for a budget of 600). They are excluded for that reason,
+   kept in `evidence/ppo_interrupted_runs/`, and were run again with the same seed and settings.
+   `run_ppo.py` now rejects such runs. The five `ppo_strict` runs had finished before the pause.
+6. PPO, stopped at 13 of 25 runs for lack of time. Only `ppo_strict` has 5 seeds. "PPO beats" and the
+   gaming check of `ppo_lax` are therefore not evaluated, whatever the two finished seeds suggest.

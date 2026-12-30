@@ -159,6 +159,9 @@ def main():
     res = {"arm": a.arm, "seed": a.seed, "lr": a.lr, "split": a.split, "warm_steps": a.warm_steps,
            "cpu_budget_s": a.budget, "cpu_used_s": time.process_time() - t0, "iterations": n,
            "before": before, "after": A.evaluate(lm, task, task.splits[a.split]), "curve": curve}
+    # a paused machine can add the pause to the CPU clock, which would cut training short unnoticed
+    if res["cpu_used_s"] > 1.1 * a.budget:
+        raise SystemExit(f"CPU clock jumped: {res['cpu_used_s']:.0f} s used for a budget of {a.budget:.0f} s, run rejected")
     d = Path(RESULTS) / a.out
     d.mkdir(parents=True, exist_ok=True)
     (d / f"{a.arm}_lr{a.lr:g}_s{a.seed}.json").write_text(json.dumps(res, indent=1))

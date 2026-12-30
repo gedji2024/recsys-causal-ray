@@ -14,6 +14,7 @@ triton-image:   ; sudo python3 scripts/fetch_triton_rootfs.py --dest $(TRITON_RO
 bench-serving:  ; python scripts/bench_serving.py --triton-root $(TRITON_ROOT)
 ppo-reference:  ; python scripts/write_ppo_reference.py
 ppo:            ; python scripts/ppo_all.py
+ppo-partial:    ; python scripts/ppo_partial.py
 report:         ; python scripts/report.py
 notebook:       ; python scripts/make_notebook.py && python scripts/smoke_notebook.py
-.PHONY: install test recsys ope bench-ray triton-image bench-serving ppo-reference ppo report notebook
+.PHONY: install test recsys ope bench-ray triton-image bench-serving ppo-reference ppo ppo-partial report notebook
