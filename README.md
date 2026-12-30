@@ -182,7 +182,7 @@ untested. TensorRT-LLM was left out because nothing about it could be checked on
 
 - PPO: 12 of 25 planned runs, hence the comparison with supervised training. `make ppo` runs only what is missing.
 - The GPU notebook on a GPU, CUDA, NCCL, float16 gradient scaling, vLLM. TensorRT-LLM was dropped.
-- GitHub Actions has not run on GitHub; the same commands pass locally.
+- GitHub Actions covers the light tests only.
 
 ## Reproduce
 
